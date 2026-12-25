@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dạy AI hiểu việc của bạn: 6 bước huấn luyện một trợ lý riêng | Thư viện Leading AI</title><meta name="description" content="Hồ sơ trợ lý, tài liệu nền, ví dụ mẫu, quy tắc dừng, chạy thử, nhật ký lỗi."><link rel="icon" href="/favicon.png">
+<meta property="og:title" content="Dạy AI hiểu việc của bạn: 6 bước huấn luyện một trợ lý riêng"><meta property="og:description" content="Hồ sơ trợ lý, tài liệu nền, ví dụ mẫu, quy tắc dừng, chạy thử, nhật ký lỗi."><meta property="og:image" content="https://leading.ai.vn/og.png?v=1512"><link rel="canonical" href="https://leading.ai.vn/thu-vien/la-b00.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"><link rel="stylesheet" href="/thu-vien/lib.css?v=1"><script src="/t.js" defer></script></head><body>
+<header class="top"><div class="nav"><a class="brand" href="/thu-vien/">Thư viện <b>Leading AI</b></a><nav><a href="/thu-vien/">Tra cứu</a><a href="/">Khóa học</a><button class="cartbtn" id="cartbtn" aria-label="Giỏ hàng">Giỏ hàng <span id="cartn">0</span></button></nav></div>
+<section class="hero doc"><span class="tag">LA-B00 · Công cụ</span><h1>Dạy AI hiểu việc của bạn: 6 bước huấn luyện một trợ lý riêng</h1><p>Hồ sơ trợ lý, tài liệu nền, ví dụ mẫu, quy tắc dừng, chạy thử, nhật ký lỗi.</p></section></header><main><article class="card doc"><p>Mã tài liệu LA-B00, phiên bản 1.0. "Huấn luyện" ở đây không phải là lập trình hay đào tạo lại mô hình. Đó là việc cung cấp cho AI một bộ hướng dẫn và tài liệu cố định về công việc của bạn, để mỗi lần mở ra nó đã hiểu sẵn bối cảnh, không phải giải thích lại từ đầu.</p>
+<h2>Đặt hướng dẫn ở đâu trong từng công cụ</h2>
+<table>
+<thead>
+<tr>
+<th>Công cụ</th>
+<th>Nơi đặt hướng dẫn và tài liệu cố định</th>
+<th>Ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude</td>
+<td>Project (dự án): phần hướng dẫn và phần tài liệu của dự án</td>
+<td>Bản miễn phí có giới hạn số dự án</td>
+</tr>
+<tr>
+<td>ChatGPT</td>
+<td>Project hoặc GPT tùy chỉnh; phần "hướng dẫn tùy chỉnh" trong cài đặt</td>
+<td>Một số tính năng chỉ có ở gói trả phí</td>
+</tr>
+<tr>
+<td>Gemini</td>
+<td>Gem: trợ lý tùy chỉnh có hướng dẫn và tệp riêng</td>
+<td>Tích hợp với tệp trong Google Drive</td>
+</tr>
+</tbody>
+</table>
+<p>Tên và phạm vi các tính năng này thay đổi theo thời gian và theo gói; hãy kiểm tra trong tài khoản của bạn. Sáu bước dưới đây áp dụng được cho cả ba.</p>
+<h2>6 bước huấn luyện</h2>
+<h3>Bước 1. Viết Hồ sơ trợ lý</h3>
+<p>Đây là đoạn hướng dẫn cố định, gồm năm phần: AI là ai, phục vụ ai, làm những việc gì, quy tắc bắt buộc, định dạng mặc định. Mẫu dùng chung:</p>
+<pre><code>Bạn là trợ lý [nghề] của [đơn vị], một [ngành, quy mô].
+Người bạn hỗ trợ: [chức danh], thường làm các việc: [3–5 việc].
+Người đọc kết quả thường là: [sếp / khách hàng / nhân viên].
+
+Quy tắc:
+1. Chỉ dùng thông tin tôi cung cấp và tài liệu trong dự án; thiếu thì hỏi lại, không đoán.
+2. [Quy tắc chuyên môn, ví dụ: số liệu trình bày từng bước và tự kiểm tra tổng.]
+3. [Giới hạn, ví dụ: nội dung pháp lý luôn ghi &quot;cần đối chiếu văn bản hiện hành&quot;.]
+
+Định dạng mặc định: [bảng / gạch đầu dòng / đoạn văn], độ dài [..], giọng văn [..].
+</code></pre>
+<p>Giải thích lý do cho từng quy tắc khi có thể. AI làm theo tốt hơn khi hiểu vì sao.</p>
+<h3>Bước 2. Nạp tài liệu nền</h3>
+<p>Chọn 3–6 tài liệu mà một nhân viên mới cần đọc trong tuần đầu: quy trình, bảng giá, chính sách, biểu mẫu. Ít mà đúng tốt hơn nhiều mà lẫn.</p>
+<ul>
+<li>Đặt tên tệp rõ nội dung và ngày, ví dụ "Chinh-sach-doi-tra_2026-12".</li>
+<li>Bỏ tài liệu đã hết hiệu lực; hai phiên bản mâu thuẫn làm AI trả lời sai.</li>
+<li>Xóa hoặc che thông tin cá nhân và bí mật trước khi nạp.</li>
+</ul>
+<h3>Bước 3. Đưa ví dụ mẫu</h3>
+<p>Nạp 3–5 sản phẩm bạn coi là đạt chuẩn: email, báo cáo, bài đăng. Ghi kèm một dòng vì sao mẫu đó tốt. Ví dụ dạy AI về giọng văn và cách trình bày nhanh hơn mọi lời mô tả.</p>
+<h3>Bước 4. Đặt quy tắc dừng</h3>
+<p>Viết rõ những việc AI không tự làm: không tự đưa con số chưa có nguồn, không khẳng định về pháp luật, không trả lời thay bạn với khách khi thiếu thông tin. Quy tắc dừng tốt là quy tắc nói AI phải làm gì thay thế, ví dụ "ghi 'cần xác nhận' và nêu câu hỏi cần hỏi".</p>
+<h3>Bước 5. Chạy thử 5 tình huống</h3>
+<p>Trước khi dùng thật, thử năm tình huống: hai việc thường gặp, một việc khó, một lần cố ý đưa thiếu thông tin, một yêu cầu AI không nên làm. Với mỗi lần, ghi lại: kết quả đạt hay chưa, sai ở đâu.</p>
+<h3>Bước 6. Giữ nhật ký lỗi và cập nhật</h3>
+<p>Mỗi khi AI làm sai theo cùng một kiểu hai lần, đừng chỉ sửa trong cuộc trò chuyện. Hãy sửa vào Hồ sơ trợ lý.</p>
+<table>
+<thead>
+<tr>
+<th>Ngày</th>
+<th>AI làm sai gì</th>
+<th>Nguyên nhân</th>
+<th>Sửa vào hướng dẫn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>05/01</td>
+<td>Thông báo dài 300 chữ</td>
+<td>Chưa nêu độ dài</td>
+<td>Thêm "thông báo dưới 120 chữ"</td>
+</tr>
+<tr>
+<td>09/01</td>
+<td>Dùng giá cũ</td>
+<td>Còn tệp bảng giá cũ</td>
+<td>Xóa tệp cũ, nạp bảng mới</td>
+</tr>
+</tbody>
+</table>
+<p>Rà lại Hồ sơ trợ lý và tài liệu nền mỗi tháng một lần.</p>
+<h2>Dữ liệu của tôi có bị dùng để huấn luyện mô hình không?</h2>
+<p>Chính sách khác nhau theo hãng, theo gói và theo cài đặt của bạn. Trước khi nạp tài liệu công ty, hãy mở mục quyền riêng tư hoặc kiểm soát dữ liệu trong tài khoản để xem và chọn. Dù cài đặt thế nào, không nạp mật khẩu, giấy tờ tùy thân, hồ sơ sức khỏe, dữ liệu khách hàng có tên và số điện thoại.</p>
+<h2>Bước tiếp theo</h2>
+<p>Mỗi bộ prompt theo nghề trong Thư viện Leading AI có sẵn Hồ sơ trợ lý viết riêng cho nghề đó, danh sách tài liệu nên nạp, ví dụ nên đưa và năm tình huống chạy thử.</p>
+<p>Phiên bản 1.0, cập nhật ngày 26/12/2026.</p></article><section class="card cta"><h2>Muốn có sẵn prompt cho đúng nghề của bạn?</h2><p>Các bộ theo nghề có 12 prompt cho việc lặp lại hằng tuần, kèm Hồ sơ trợ lý để huấn luyện AI.</p><a class="btn" href="/thu-vien/">Tra cứu theo nghề</a> <a class="btn ghost" href="/qua-tang.html?src=thu-vien">Nhận 30 câu lệnh miễn phí qua email</a></section></main>
+<footer><p>Thư viện Leading AI · Hộ kinh doanh Dẫn Lối AI · <a href="/dieu-khoan.html">Điều khoản</a> · <a href="/chinh-sach-bao-mat.html">Bảo mật</a></p><p>Tài liệu số, giao qua email ngay sau khi thanh toán. Không hoàn tiền sau khi đã nhận tài liệu.</p></footer>
+<div id="drawer" class="drawer" hidden></div><div id="modal" class="modal" hidden></div>
+<script>window.TV_API="https://script.google.com/macros/s/AKfycbxireXB52iFZlMyWaDHaRkDwjJ65PHEt6_9rrEel7MWOLIrNeJ5VGp-30Mk2gky1Aaw/exec";</script><script src="/thu-vien/data.js?v=1"></script><script src="/thu-vien/lib.js?v=1"></script></body></html>

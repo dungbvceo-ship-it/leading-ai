@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vì sao AI trả lời bạn chung chung? 10 nguyên tắc viết prompt từ chính các hãng AI | Thư viện Leading AI</title><meta name="description" content="Đúc kết từ hướng dẫn chính thức của Anthropic, OpenAI, Google, kèm ví dụ trước và sau."><link rel="icon" href="/favicon.png">
+<meta property="og:title" content="Vì sao AI trả lời bạn chung chung? 10 nguyên tắc viết prompt từ chính các hãng AI"><meta property="og:description" content="Đúc kết từ hướng dẫn chính thức của Anthropic, OpenAI, Google, kèm ví dụ trước và sau."><meta property="og:image" content="https://leading.ai.vn/og.png?v=1512"><link rel="canonical" href="https://leading.ai.vn/thu-vien/la-p01.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"><link rel="stylesheet" href="/thu-vien/lib.css?v=1"><script src="/t.js" defer></script></head><body>
+<header class="top"><div class="nav"><a class="brand" href="/thu-vien/">Thư viện <b>Leading AI</b></a><nav><a href="/thu-vien/">Tra cứu</a><a href="/">Khóa học</a><button class="cartbtn" id="cartbtn" aria-label="Giỏ hàng">Giỏ hàng <span id="cartn">0</span></button></nav></div>
+<section class="hero doc"><span class="tag">LA-P01 · Kỹ năng prompt</span><h1>Vì sao AI trả lời bạn chung chung? 10 nguyên tắc viết prompt từ chính các hãng AI</h1><p>Đúc kết từ hướng dẫn chính thức của Anthropic, OpenAI, Google, kèm ví dụ trước và sau.</p></section></header><main><article class="card doc"><p>Mã tài liệu LA-P01, phiên bản 1.0. Mười nguyên tắc dưới đây được đúc kết từ hướng dẫn viết prompt chính thức của Anthropic (Claude), OpenAI (ChatGPT) và Google (Gemini), viết lại cho người đi làm, kèm ví dụ trước và sau.</p>
+<h2>AI không đoán được điều bạn không nói</h2>
+<p>Cả ba hãng đều mô tả cùng một ý: hãy coi AI như một đồng nghiệp giỏi nhưng mới vào, chưa biết gì về công ty, khách hàng hay thói quen của bạn. Phép thử nhanh mà Anthropic đề xuất: đưa prompt của bạn cho một đồng nghiệp không biết bối cảnh, nếu họ phải hỏi lại thì AI cũng sẽ đoán mò.</p>
+<p>Câu trả lời chung chung gần như luôn bắt nguồn từ một yêu cầu thiếu thông tin, không phải do AI kém.</p>
+<h2>Khung 4 phần: Vai – Việc – Bối cảnh – Định dạng</h2>
+<p>Google gọi bốn phần này là Persona, Task, Context, Format và lưu ý không nhất thiết phải đủ cả bốn, nhưng có vài phần đã tốt hơn hẳn. Trong đó phần Việc là quan trọng nhất và nên bắt đầu bằng một động từ.</p>
+<table>
+<thead>
+<tr>
+<th>Phần</th>
+<th>Trả lời câu hỏi</th>
+<th>Ví dụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vai</td>
+<td>AI đứng ở vị trí chuyên môn nào?</td>
+<td>Bạn là kế toán tổng hợp của một công ty thương mại 30 người</td>
+</tr>
+<tr>
+<td>Việc</td>
+<td>Cần làm đúng một việc gì?</td>
+<td>Soạn thư nhắc công nợ quá hạn</td>
+</tr>
+<tr>
+<td>Bối cảnh</td>
+<td>Ai đọc, để làm gì, có gì cần biết, cần tránh?</td>
+<td>Khách quen 5 năm, quá hạn 20 ngày, lần nhắc đầu tiên, muốn giữ quan hệ</td>
+</tr>
+<tr>
+<td>Định dạng</td>
+<td>Kết quả trông như thế nào?</td>
+<td>Email dưới 120 chữ, giọng lịch sự, có dòng tiêu đề</td>
+</tr>
+</tbody>
+</table>
+<h2>10 nguyên tắc</h2>
+<h3>1. Nói thẳng điều bạn muốn</h3>
+<p>Yêu cầu rõ ràng, cụ thể cho kết quả tốt hơn yêu cầu ngắn gọn mà mơ hồ. Muốn AI làm nhiều hơn mức tối thiểu thì phải nói ra.</p>
+<pre><code>Trước: Viết thông báo nghỉ lễ.
+Sau:   Soạn thông báo nghỉ Tết Dương lịch gửi toàn công ty: nghỉ 01/01, đi làm lại 02/01,
+       bộ phận kho trực sáng 01/01. Dưới 100 chữ, có dòng tiêu đề.
+</code></pre>
+<h3>2. Giải thích lý do, không chỉ ra lệnh</h3>
+<p>Khi biết vì sao, AI tự suy ra cách xử lý cả những trường hợp bạn chưa nhắc tới.</p>
+<pre><code>Trước: Không dùng từ chuyên môn.
+Sau:   Người đọc là khách hàng lớn tuổi, không quen thuật ngữ bảo hiểm,
+       nên hãy dùng từ ngữ đời thường và giải thích mọi từ chuyên môn buộc phải dùng.
+</code></pre>
+<h3>3. Cụ thể về độ dài, giọng văn, người đọc</h3>
+<p>OpenAI khuyên bỏ các mô tả "mềm" như "ngắn gọn thôi", thay bằng con số.</p>
+<pre><code>Trước: Viết mô tả sản phẩm ngắn gọn, hấp dẫn.
+Sau:   Viết mô tả sản phẩm 3–5 câu cho người mua là mẹ có con nhỏ, nêu 2 lợi ích chính,
+       giọng gần gũi, không dùng từ &quot;tốt nhất&quot;, &quot;số 1&quot;.
+</code></pre>
+<h3>4. Cho ví dụ mẫu</h3>
+<p>Một vài ví dụ đạt chuẩn giúp kết quả đúng kiểu và ổn định hơn mọi lời mô tả. Anthropic khuyên dùng 3–5 ví dụ, đa dạng và tách riêng khỏi phần hướng dẫn.</p>
+<pre><code>Đây là 3 thông báo tôi đã viết và ưng ý: [dán 3 mẫu].
+Hãy viết thông báo mới về [nội dung] theo đúng cách trình bày và giọng văn của 3 mẫu trên.
+</code></pre>
+<h3>5. Tách bạch hướng dẫn và tài liệu</h3>
+<p>Khi prompt có nhiều thành phần, hãy ngăn chúng bằng dấu phân cách hoặc nhãn rõ ràng để AI không lẫn câu lệnh với dữ liệu.</p>
+<pre><code>HƯỚNG DẪN: Tóm tắt biên bản dưới đây thành 5 gạch đầu dòng và danh sách việc cần làm.
+
+BIÊN BẢN:
+&quot;&quot;&quot;
+[dán biên bản]
+&quot;&quot;&quot;
+</code></pre>
+<h3>6. Tài liệu dài để ở trên, câu hỏi để ở cuối</h3>
+<p>Với tài liệu dài, Anthropic khuyên đặt tài liệu lên đầu và câu hỏi ở cuối, đồng thời yêu cầu AI trích các đoạn liên quan trước khi trả lời để nó bám vào nội dung thật.</p>
+<pre><code>[dán hoặc đính kèm hợp đồng]
+
+Dựa trên hợp đồng ở trên: trước tiên trích nguyên văn các điều khoản về thanh toán và phạt chậm trả,
+sau đó tóm tắt nghĩa vụ của bên mua trong một bảng.
+</code></pre>
+<h3>7. Nói điều cần làm thay vì điều cần tránh</h3>
+<p>Câu khẳng định dẫn hướng tốt hơn câu cấm. Cả OpenAI và Anthropic đều nêu nguyên tắc này.</p>
+<pre><code>Trước: Đừng viết dài dòng, đừng dùng gạch đầu dòng.
+Sau:   Viết thành 2 đoạn văn liền mạch, mỗi đoạn 3–4 câu.
+</code></pre>
+<h3>8. Việc khó thì cho AI nghĩ trước khi trả lời</h3>
+<p>Với bài toán nhiều bước (phân tích số liệu, so sánh phương án), yêu cầu AI lập luận rồi mới kết luận. Chỉ cần nói chung "hãy suy nghĩ kỹ từng bước", không cần vạch sẵn từng bước cho nó.</p>
+<pre><code>Hãy phân tích kỹ từng bước trước khi kết luận: với bảng chi phí dưới đây,
+khoản nào tăng bất thường so với tháng trước và nguyên nhân khả dĩ là gì?
+</code></pre>
+<h3>9. Yêu cầu AI tự kiểm tra</h3>
+<p>Thêm một câu kiểm tra ở cuối giúp bắt lỗi, nhất là với phép tính.</p>
+<pre><code>Trước khi trả lời, hãy đối chiếu lại: tổng các dòng có khớp với dòng tổng cộng không,
+và mọi con số trong phần nhận xét có xuất hiện trong bảng gốc không.
+</code></pre>
+<p>Việc AI tự kiểm tra không thay cho việc bạn kiểm tra: con số, ngày tháng, trích dẫn quy định vẫn phải đối chiếu nguồn gốc.</p>
+<h3>10. Sửa dần trong cùng cuộc trò chuyện</h3>
+<p>Google mô tả prompt là lời mở đầu một cuộc trao đổi, không phải một lần là xong. Kết quả đầu chưa đạt thì nói rõ chỗ chưa đạt và yêu cầu sửa, thay vì viết lại từ đầu.</p>
+<pre><code>Bản này đúng ý nhưng quá trang trọng. Giữ nguyên nội dung, viết lại với giọng thân thiện hơn
+và rút còn một nửa độ dài.
+</code></pre>
+<h2>Bảng sửa lỗi nhanh</h2>
+<table>
+<thead>
+<tr>
+<th>AI trả lời...</th>
+<th>Nguyên nhân thường gặp</th>
+<th>Cách sửa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chung chung, ai đọc cũng đúng</td>
+<td>Thiếu bối cảnh</td>
+<td>Thêm người đọc, mục đích, số liệu cụ thể (nguyên tắc 1, 2)</td>
+</tr>
+<tr>
+<td>Quá dài</td>
+<td>Chưa nêu độ dài</td>
+<td>Đặt giới hạn bằng con số (nguyên tắc 3)</td>
+</tr>
+<tr>
+<td>Sai giọng văn</td>
+<td>Chưa có mẫu</td>
+<td>Dán 2–3 mẫu bạn ưng ý (nguyên tắc 4)</td>
+</tr>
+<tr>
+<td>Bịa thông tin không có trong tài liệu</td>
+<td>Không buộc bám nguồn</td>
+<td>Yêu cầu trích nguyên văn trước, ghi "tài liệu không nêu" khi thiếu (nguyên tắc 6)</td>
+</tr>
+<tr>
+<td>Tính sai, kết luận vội</td>
+<td>Việc nhiều bước</td>
+<td>Cho nghĩ từng bước và tự kiểm tra (nguyên tắc 8, 9)</td>
+</tr>
+<tr>
+<td>Lần nào cũng khác nhau</td>
+<td>Prompt thay đổi mỗi lần</td>
+<td>Lưu prompt tốt vào sổ và dùng lại nguyên văn</td>
+</tr>
+</tbody>
+</table>
+<h2>Nguồn</h2>
+<ul>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Prompting best practices</a>, Anthropic.</li>
+<li><a href="https://help.openai.com/en/articles/6654000-best-practices-for-prompt-engineering-with-the-openai-api">Best practices for prompt engineering with the OpenAI API</a>, OpenAI.</li>
+<li><a href="https://workspace.google.com/intl/en_ph/resources/ai/writing-effective-prompts">Writing effective prompts – Prompting guide 101</a>, Google Workspace.</li>
+</ul>
+<p>Các ví dụ trong tài liệu do Leading AI biên soạn. Phiên bản 1.0, cập nhật ngày 26/12/2026.</p></article><section class="card cta"><h2>Muốn có sẵn prompt cho đúng nghề của bạn?</h2><p>Các bộ theo nghề có 12 prompt cho việc lặp lại hằng tuần, kèm Hồ sơ trợ lý để huấn luyện AI.</p><a class="btn" href="/thu-vien/">Tra cứu theo nghề</a> <a class="btn ghost" href="/qua-tang.html?src=thu-vien">Nhận 30 câu lệnh miễn phí qua email</a></section></main>
+<footer><p>Thư viện Leading AI · Hộ kinh doanh Dẫn Lối AI · <a href="/dieu-khoan.html">Điều khoản</a> · <a href="/chinh-sach-bao-mat.html">Bảo mật</a></p><p>Tài liệu số, giao qua email ngay sau khi thanh toán. Không hoàn tiền sau khi đã nhận tài liệu.</p></footer>
+<div id="drawer" class="drawer" hidden></div><div id="modal" class="modal" hidden></div>
+<script>window.TV_API="https://script.google.com/macros/s/AKfycbxireXB52iFZlMyWaDHaRkDwjJ65PHEt6_9rrEel7MWOLIrNeJ5VGp-30Mk2gky1Aaw/exec";</script><script src="/thu-vien/data.js?v=1"></script><script src="/thu-vien/lib.js?v=1"></script></body></html>
