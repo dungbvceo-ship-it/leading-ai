@@ -69,7 +69,7 @@
       call('tvStatus', o.code).then(function (s) {
         if (s.status === 'paid') {
           clearInterval(poll); poll = null; cart = []; save();
-          modal('<div class="done"><div class="tick">✓</div><h2>Thanh toán thành công</h2><p>Tài liệu đã được gửi tới <b>' + esc(email) + '</b>: file PDF đính kèm và link đọc trực tuyến. Nếu chưa thấy, hãy xem mục Quảng cáo hoặc Thư rác.</p><a class="btn" href="/thu-vien/">Về Thư viện</a></div>');
+          modal('<div class="done"><div class="tick">✓</div><h2>Thanh toán thành công</h2><p>Tài liệu đã được gửi tới <b>' + esc(email) + '</b>: file PDF đính kèm và link đọc trực tuyến. Nếu chưa thấy, hãy xem mục Quảng cáo hoặc Thư rác.</p><a class="btn" href="/">Về trang chủ</a></div>');
         } else if (s.status === 'short') { $('#pst').innerHTML = 'Đã nhận một phần. Còn thiếu <b>' + money(s.missing) + '</b>, vui lòng chuyển thêm với cùng nội dung.'; }
       }).catch(function () {});
     }, 5000);
@@ -133,7 +133,7 @@
     else if (t.closest('[data-checkout]')) { checkout(); }
     else if (t.closest('#cartbtn')) { openCart(); }
     else if (t.closest('[data-close]') || t.id === 'drawer' || t.id === 'modal') { closeAll(); }
-    else if ((a = t.closest('.chips button'))) { q.value = a.getAttribute('data-q'); search(); q.focus(); }
+    else if (q && (a = t.closest('.chips button[data-q]'))) { q.value = a.getAttribute('data-q'); search(); q.focus(); }
     else if ((a = t.closest('.copy'))) {
       var txt = a.getAttribute('data-t'), ok = function () { a.textContent = 'Đã chép'; setTimeout(function () { a.textContent = 'Chép prompt'; }, 1500); };
       if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, function () {}); else { var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (e) {} ta.remove(); }
