@@ -97,16 +97,20 @@
   function badge(it) { return it.st === 'free' ? '<span class="badge free">Miễn phí · đọc ngay</span>' : it.st === 'paid' ? '<span class="badge paid">Có sẵn · ' + money(it.p) + '</span>' : '<span class="badge soon">Sắp ra mắt</span>'; }
   function action(it) {
     if (it.st === 'free') return '<a class="btn sm" href="' + it.u + '">Đọc ngay</a>';
-    if (it.st === 'paid') return (it.u ? '<a class="btn sm ghost" href="' + it.u + '">Xem trước</a>' : '') + '<button class="btn sm" data-add="' + it.c + '">Thêm vào giỏ</button>';
+    if (it.st === 'paid') return (it.u ? '<a class="btn sm ghost" href="' + it.u + '">Xem chi tiết</a>' : '') + '<button class="btn sm" data-add="' + it.c + '">Thêm vào giỏ</button>';
     return '<button class="btn sm ghost" data-notify="' + it.c + '">Báo tôi khi có</button>';
   }
-  function card(it) { return '<div class="it ' + it.st + '">' + badge(it) + '<span class="cd">' + esc(it.c) + ' · ' + esc(it.s) + '</span><h3>' + (it.u ? '<a href="' + it.u + '">' + esc(it.t) + '</a>' : esc(it.t)) + '</h3><p>' + esc(it.d) + '</p><div class="acts">' + action(it) + '</div></div>'; }
-  function row(it) { return '<div class="rw ' + it.st + '"><div class="ri"><span class="st">' + (it.st === 'soon' ? '○' : '✓') + '</span><div><b>' + esc(it.t) + '</b><span>' + esc(it.c) + ' · ' + esc(TIERS[it.tr] || 'Trọn bộ') + ' · ' + esc(it.d) + '</span></div></div><div class="ra">' + badge(it) + action(it) + '</div></div>'; }
+  function card(it) {
+    var th = it.im ? '<a class="th" href="' + it.u + '"><img src="' + it.im + '" alt="' + esc(it.s) + '" loading="lazy" width="480" height="480"><span class="badge">Tải về tức thì</span></a>' : '';
+    var top = it.st === 'paid' ? '' : badge(it);
+    return '<div class="it ' + it.st + '">' + th + '<div class="ib">' + top + '<span class="cd">' + esc(it.c) + ' · ' + esc(it.s) + '</span><h3>' + (it.u ? '<a href="' + it.u + '">' + esc(it.t) + '</a>' : esc(it.t)) + '</h3><p>' + esc(it.h || it.d) + '</p>' + (it.st === 'paid' ? '<div class="pz">' + money(it.p) + '</div>' : '') + '<div class="acts">' + action(it) + '</div></div></div>';
+  }
+  function row(it) { return '<div class="rw ' + it.st + '"><div class="ri">' + (it.im ? '<img src="' + it.im + '" alt="" width="52" height="52">' : '<span class="st">' + (it.st === 'soon' ? '○' : '✓') + '</span>') + '<div><b>' + esc(it.t) + '</b><span>' + esc(it.c) + ' · ' + esc(TIERS[it.tr] || 'Trọn bộ') + ' · ' + esc(it.d) + '</span></div></div><div class="ra">' + badge(it) + action(it) + '</div></div>'; }
 
   var sec = $('#sections');
   if (sec) {
     var order = { free: 0, paid: 0, soon: 1 }, h = '';
-    Object.keys(TIERS).forEach(function (t) {
+    ['C','D','A','P','B'].forEach(function (t) {
       var list = ITEMS.filter(function (i) { return i.tr === t; }).sort(function (a, b) { return order[a.st] - order[b.st]; });
       if (list.length) h += '<section class="tier" id="tier-' + t + '"><h2>' + esc(TIERS[t]) + ' <span>' + list.length + ' tài liệu</span></h2><div class="grid">' + list.map(card).join('') + '</div></section>';
     });
