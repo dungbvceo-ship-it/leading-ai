@@ -103,14 +103,14 @@
   function card(it) {
     var th = it.im ? '<a class="th" href="' + it.u + '"><img src="' + it.im + '" alt="' + esc(it.s) + '" loading="lazy" width="480" height="480"><span class="badge">Tải về tức thì</span></a>' : '';
     var top = it.st === 'paid' ? '' : badge(it);
-    return '<div class="it ' + it.st + '">' + th + '<div class="ib">' + top + '<span class="cd">' + esc(it.c) + ' · ' + esc(it.s) + '</span><h3>' + (it.u ? '<a href="' + it.u + '">' + esc(it.t) + '</a>' : esc(it.t)) + '</h3><p>' + esc(it.h || it.d) + '</p>' + (it.st === 'paid' ? '<div class="cnt">' + it.n + ' câu lệnh · PDF + đọc online</div><div class="pz">' + money(it.p) + '</div>' : '') + '<div class="acts">' + action(it) + '</div></div></div>';
+    return '<div class="it ' + it.st + '">' + th + '<div class="ib">' + top + '<span class="cd">' + esc(it.c) + ' · ' + esc(it.s) + '</span><h3>' + (it.u ? '<a href="' + it.u + '">' + esc(it.t) + '</a>' : esc(it.t)) + '</h3><p>' + esc(it.h || it.d) + '</p>' + (it.st === 'paid' ? '<div class="cnt">' + esc(it.m) + '</div><div class="pz">' + money(it.p) + '</div>' : '') + '<div class="acts">' + action(it) + '</div></div></div>';
   }
   function row(it) { return '<div class="rw ' + it.st + '"><div class="ri">' + (it.im ? '<img src="' + it.im + '" alt="" width="52" height="52">' : '<span class="st">' + (it.st === 'soon' ? '○' : '✓') + '</span>') + '<div><b>' + esc(it.t) + '</b><span>' + esc(it.c) + ' · ' + esc(TIERS[it.tr] || 'Trọn bộ') + ' · ' + esc(it.d) + '</span></div></div><div class="ra">' + badge(it) + action(it) + '</div></div>'; }
 
   var sec = $('#sections');
   if (sec) {
     var order = { free: 0, paid: 0, soon: 1 }, h = '';
-    ['C','D','A','P','B'].forEach(function (t) {
+    ['C','D','T','A','P','B'].forEach(function (t) {
       var list = ITEMS.filter(function (i) { return i.tr === t; }).sort(function (a, b) { return order[a.st] - order[b.st]; });
       if (list.length) h += '<section class="tier" id="tier-' + t + '"><h2>' + esc(TIERS[t]) + ' <span>' + list.length + ' tài liệu</span></h2><div class="grid">' + list.map(card).join('') + '</div></section>';
     });
