@@ -15,7 +15,7 @@
 
   /* ---------- giỏ hàng ---------- */
   var cart = []; try { cart = JSON.parse(localStorage.getItem('tv_cart') || '[]').filter(function (c) { return byCode[c] && byCode[c].st === 'paid'; }); } catch (e) {}
-  function save() { try { localStorage.setItem('tv_cart', JSON.stringify(cart)); } catch (e) {} var n = $('#cartn'); if (n) { n.textContent = cart.length; n.parentNode.classList.toggle('has', cart.length > 0); } }
+  function save() { try { localStorage.setItem('tv_cart', JSON.stringify(cart)); } catch (e) {} var n = $('#cartn'); if (n) { n.textContent = cart.length; n.parentNode.classList.toggle('has', cart.length > 0); } if (typeof bar === 'function' && typeof cbar !== 'undefined' && cbar) bar(); }
   function total() { if (cart.indexOf('LA-ALL') >= 0) return BUNDLE.p; return cart.reduce(function (s, c) { return s + byCode[c].p; }, 0); }
   function add(code) { if (!byCode[code] || byCode[code].st !== 'paid') return; if (cart.indexOf(code) < 0) cart.push(code); save(); openCart(); }
   function remove(code) { cart = cart.filter(function (c) { return c !== code; }); save(); openCart(); }
@@ -101,21 +101,47 @@
     return '<button class="btn sm ghost" data-notify="' + it.c + '">Báo tôi khi có</button>';
   }
   function card(it) {
-    var th = it.im ? '<a class="th" href="' + it.u + '"><img src="' + it.im + '" alt="' + esc(it.s) + '" loading="lazy" width="480" height="480"><span class="badge">Tải về tức thì</span></a>' : '';
+    var th = it.im ? '<a class="th" href="' + it.u + '"><img src="' + it.im + '" alt="' + esc(it.s) + '" loading="lazy" width="480" height="480"><span class="badge">Tải về tức thì</span></a>' :(it.tr === 'K' && it.u ? '<a class="th ph" href="' + it.u + '"><b>' + (it.st === 'free' ? 'Miễn phí' : it.n + ' kỹ năng') + '</b><span>' + esc(it.s.replace('Kỹ năng Claude: ', '')) + '</span></a>' : '');
     var top = it.st === 'paid' ? '' : badge(it);
     return '<div class="it ' + it.st + '">' + th + '<div class="ib">' + top + '<span class="cd">' + esc(it.c) + ' · ' + esc(it.s) + '</span><h3>' + (it.u ? '<a href="' + it.u + '">' + esc(it.t) + '</a>' : esc(it.t)) + '</h3><p>' + esc(it.h || it.d) + '</p>' + (it.st === 'paid' ? '<div class="cnt">' + esc(it.m) + '</div><div class="pz">' + money(it.p) + '</div>' : '') + '<div class="acts">' + action(it) + '</div></div></div>';
   }
   function row(it) { return '<div class="rw ' + it.st + '"><div class="ri">' + (it.im ? '<img src="' + it.im + '" alt="" width="52" height="52">' : '<span class="st">' + (it.st === 'soon' ? '○' : '✓') + '</span>') + '<div><b>' + esc(it.t) + '</b><span>' + esc(it.c) + ' · ' + esc(TIERS[it.tr] || 'Trọn bộ') + ' · ' + esc(it.d) + '</span></div></div><div class="ra">' + badge(it) + action(it) + '</div></div>'; }
 
-  var sec = $('#sections');
-  if (sec) {
-    var order = { free: 0, paid: 0, soon: 1 }, h = '';
-    ['C','D','T','A','P','B'].forEach(function (t) {
-      var list = ITEMS.filter(function (i) { return i.tr === t; }).sort(function (a, b) { return order[a.st] - order[b.st]; });
-      if (list.length) h += '<section class="tier" id="tier-' + t + '"><h2>' + esc(TIERS[t]) + ' <span>' + list.length + ' tài liệu</span></h2><div class="grid">' + list.map(card).join('') + '</div></section>';
-    });
-    sec.innerHTML = h;
+  /* ---------- nhóm tài liệu, thẻ chọn nhóm ---------- */
+  var GROUPS = [
+    { id: 'ky-nang', tab: 'Kỹ năng Claude', title: 'Kỹ năng Claude', sub: 'cài một lần, Claude tự làm đúng quy trình', nw: 1, f: function (i) { return i.tr === 'K'; } },
+    { id: 'prompt', tab: 'Prompt theo nghề', title: 'Bộ prompt theo nghề', sub: 'dán vào Claude, ChatGPT, Gemini là dùng', f: function (i) { return i.tr === 'C'; } },
+    { id: 'theo-viec', tab: 'Prompt theo việc', title: 'Bộ prompt theo việc', sub: 'báo cáo, email, họp, tuyển dụng', f: function (i) { return i.tr === 'D'; } },
+    { id: 'huan-luyen', tab: 'Huấn luyện AI', title: 'Huấn luyện AI thành trợ lý riêng', sub: 'hồ sơ mẫu, câu thử, lỗi cần tránh', f: function (i) { return i.tr === 'T'; } },
+    { id: 'mien-phi', tab: 'Miễn phí', title: 'Tài liệu miễn phí', sub: 'đọc ngay, không cần đăng ký', f: function (i) { return i.st === 'free' || ((i.tr === 'A' || i.tr === 'P' || i.tr === 'B') && i.st === 'soon'); } }
+  ];
+  var sec = $('#sections'), tabs = $('#tabs');
+  function setTab(id, scroll) {
+    if (!sec) return;
+    var known = GROUPS.some(function (g) { return g.id === id; }); if (!known) id = '';
+    GROUPS.forEach(function (g) { var el = document.getElementById(g.id); if (el) el.hidden = !!id && g.id !== id; });
+    if (tabs) tabs.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-tab') === id); });
+    if (scroll && tabs) { var y = tabs.getBoundingClientRect().top + window.pageYOffset - 8; window.scrollTo({ top: y, behavior: 'smooth' }); }
   }
+  function fromHash(scroll) { var h = (location.hash || '').slice(1); if (h === 'tier-A') h = 'mien-phi'; if (h === 'tier-C') h = 'prompt'; if (h === 'tier-T') h = 'huan-luyen'; if (h === 'tier-D') h = 'theo-viec'; if (GROUPS.some(function (g) { return g.id === h; })) setTab(h, scroll); }
+  if (sec) {
+    var h = '', th = '<button type="button" data-tab="" class="on">Tất cả</button>';
+    GROUPS.forEach(function (g) {
+      var all = ITEMS.filter(g.f), ready = all.filter(function (i) { return i.st !== 'soon'; }), soon = all.filter(function (i) { return i.st === 'soon'; });
+      ready.sort(function (a, b) { return (a.st === 'free' ? 1 : 0) - (b.st === 'free' ? 1 : 0); });
+      if (!all.length) return;
+      th += '<button type="button" data-tab="' + g.id + '">' + esc(g.tab) + (g.nw ? ' <i>Mới</i>' : '') + ' <span>' + ready.length + '</span></button>';
+      h += '<section class="tier" id="' + g.id + '"><h2>' + esc(g.title) + ' <span>' + ready.length + ' bộ có sẵn · ' + esc(g.sub) + '</span></h2>';
+      if (ready.length) h += '<div class="grid">' + ready.map(card).join('') + '</div>';
+      if (soon.length) h += '<details class="soonbox"><summary>Xem ' + soon.length + ' bộ sắp ra mắt và đăng ký nhận báo</summary>' + soon.map(row).join('') + '</details>';
+      h += '</section>';
+    });
+    sec.innerHTML = h; if (tabs) tabs.innerHTML = th;
+    fromHash(false); window.addEventListener('hashchange', function () { fromHash(true); });
+  }
+  /* ---------- thanh giỏ hàng cố định (điện thoại) ---------- */
+  var cbar = document.createElement('div'); cbar.id = 'cbar'; cbar.hidden = true; document.body.appendChild(cbar);
+  function bar() { if (!cart.length) { cbar.hidden = true; return; } cbar.innerHTML = '<span><b>' + cart.length + '</b> bộ trong giỏ · <b>' + money(total()) + '</b></span><button class="btn sm" data-opencart>Xem giỏ và thanh toán</button>'; cbar.hidden = false; }
   var q = $('#q'), res = $('#results');
   function search() {
     var v = nd(q.value.trim()); if (!v) { res.hidden = true; res.innerHTML = ''; return; }
@@ -136,11 +162,12 @@
     else if (t.closest('[data-request]')) { notify('', q.value.trim()); }
     else if (t.closest('[data-checkout]')) { checkout(); }
     else if ((a = t.closest('[data-g]'))) { var gm = $('#gm'); if (gm) { gm.src = a.getAttribute('data-g'); document.querySelectorAll('.ths button').forEach(function (b) { b.classList.toggle('on', b === a); }); } }
-    else if (t.closest('#cartbtn')) { openCart(); }
+    else if (t.closest('#cartbtn') || t.closest('[data-opencart]')) { openCart(); }
+    else if ((a = t.closest('#tabs button'))) { var id = a.getAttribute('data-tab'); setTab(id, true); try { history.replaceState(null, '', id ? '#' + id : location.pathname + location.search); } catch (e) {} }
     else if (t.closest('[data-close]') || t.id === 'drawer' || t.id === 'modal') { closeAll(); }
     else if (q && (a = t.closest('.chips button[data-q]'))) { q.value = a.getAttribute('data-q'); search(); q.focus(); }
     else if ((a = t.closest('.copy'))) {
-      var txt = a.getAttribute('data-t'), ok = function () { a.textContent = 'Đã chép'; setTimeout(function () { a.textContent = 'Chép prompt'; }, 1500); };
+      var txt = a.getAttribute('data-t'), lb = a.getAttribute('data-l') || 'Chép prompt', ok = function () { a.textContent = 'Đã chép'; setTimeout(function () { a.textContent = lb; }, 1500); };
       if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, function () {}); else { var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (e) {} ta.remove(); }
     }
   });

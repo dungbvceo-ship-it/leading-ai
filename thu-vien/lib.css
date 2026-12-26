@@ -105,3 +105,25 @@ footer{text-align:center;font-size:13px;color:#6b6585;padding:0 22px 40px}footer
 .ths{display:flex;gap:10px;margin-top:10px}.ths button{padding:0;border:2px solid transparent;border-radius:12px;background:none;cursor:pointer;width:74px;height:74px;overflow:hidden}.ths button.on{border-color:#7c3aed}.ths img{width:100%;height:100%;object-fit:cover;display:block}
 .price small{display:block;font-size:13.5px;font-weight:500;color:#6b6585;margin-top:2px}.try{display:block;text-align:center;font-size:14px;font-weight:600;margin-top:10px;text-decoration:none}.try:hover{text-decoration:underline}
 .nb{font-style:normal;font-size:11px;font-weight:700;background:#fef3c7;color:#92400e;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}.cnt{font-size:12.5px;font-weight:600;color:#0f766e;margin:0 0 6px}
+
+/* ---- v7: nhóm tài liệu, kỹ năng Claude, giỏ hàng cố định ---- */
+.tabs{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:12px 0;margin:26px 0 0;background:rgba(251,250,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid #efeaf9;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;font:inherit;font-weight:700;font-size:14.5px;color:#2a2350;background:#fff;border:1px solid #e3dcf5;border-radius:999px;padding:9px 16px;cursor:pointer;white-space:nowrap}
+.tabs button span{font-weight:600;color:#8a849e;margin-left:4px}.tabs button i{font-style:normal;font-size:11px;font-weight:800;background:#fbbf24;color:#3b2500;border-radius:999px;padding:2px 7px;margin-left:4px}
+.tabs button.on{background:#6d28d9;border-color:#6d28d9;color:#fff}.tabs button.on span{color:#e3d7ff}
+.tier{scroll-margin-top:70px}.tier>h2 span{display:inline-block}
+.soonbox{margin-top:18px;background:#fff;border:1px solid #efeaf9;border-radius:16px;padding:4px 18px}
+.soonbox summary{cursor:pointer;font-weight:700;color:#6d28d9;padding:12px 0;list-style-position:inside}
+.ph{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;padding:20px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#6d28d9 0%,#0f766e 100%)}
+.ph b{font-size:26px;font-weight:800;line-height:1.1}.ph span{font-size:14px;font-weight:600;opacity:.92}
+.gal .main.ph{aspect-ratio:1/1;border-radius:18px;align-items:center;text-align:center}.gal .main.ph b{font-size:44px}.gal .main.ph span{font-size:18px}
+.rl .ph.sm{aspect-ratio:1/1;border-radius:14px;padding:12px;align-items:center}.rl .ph.sm b{font-size:16px;margin:0;color:#fff}
+pre.md{max-height:420px;overflow:auto;font-size:13.5px}
+.pc .copy{margin-top:10px}
+#cbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e3dcf5;box-shadow:0 -6px 24px rgba(31,26,58,.10);font-size:14.5px}
+#cbar[hidden]{display:none}
+@media(min-width:861px){#cbar{left:auto;right:22px;bottom:22px;border:1px solid #e3dcf5;border-radius:16px;padding:12px 16px}}
+@media(max-width:640px){.tabs{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}.tier>h2 span{display:block;margin:4px 0 0}body{padding-bottom:64px}}
+.hero.home>*{min-width:0}.search{max-width:100%}.search input{min-width:0}
+.gal .main.ph{display:flex;justify-content:center;gap:10px}
