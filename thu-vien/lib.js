@@ -152,7 +152,15 @@
     if (!hit.length) h += '<div class="rw"><div class="ri"><span class="st">＋</span><div><b>Đề nghị Leading AI viết bộ này</b><span>Các bộ được yêu cầu nhiều sẽ được viết trước.</span></div></div><div class="ra"><button class="btn sm" data-request>Gửi yêu cầu</button></div></div>';
     res.innerHTML = h; res.hidden = false;
   }
-  if (q) { q.addEventListener('input', search); var q0 = ''; try { q0 = new URLSearchParams(location.search).get('q') || ''; } catch (e) {} if (q0) { q.value = q0; search(); } }
+  var sT = 0, sSeen = {};
+  function logSearch() {
+    clearTimeout(sT); sT = setTimeout(function () {
+      var v = q.value.trim().toLowerCase().replace(/\s+/g, ' ').slice(0, 60); if (v.length < 2 || sSeen[v] || /[@\d]{6,}/.test(v)) return; sSeen[v] = 1;
+      var n = res.querySelectorAll('.rw [data-add], .rw a.btn').length ? 1 : 0;
+      try { window.laiHit && window.laiHit('search', { p: '/tim/' + n + '/' + v }); } catch (e) {}
+    }, 1500);
+  }
+  if (q) { q.addEventListener('input', logSearch); q.addEventListener('input', search); var q0 = ''; try { q0 = new URLSearchParams(location.search).get('q') || ''; } catch (e) {} if (q0) { q.value = q0; search(); } }
 
   document.addEventListener('click', function (ev) {
     var t = ev.target, a;
@@ -171,6 +179,23 @@
       if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, function () {}); else { var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (e) {} ta.remove(); }
     }
   });
+  /* ---------- hỏi nhu cầu: việc nào muốn AI làm giúp ---------- */
+  (function () {
+    var ft = document.querySelector('footer'); if (!ft || document.getElementById('need')) return;
+    var sec = document.createElement('section'); sec.id = 'need'; sec.className = 'need';
+    sec.innerHTML = '<div class="wrap"><h2>Việc nào bạn muốn AI làm giúp nhất?</h2><p>Viết một dòng, không cần để lại email. Việc được nhắc nhiều nhất sẽ thành bộ tài liệu tiếp theo.</p>' +
+      '<form id="needf" novalidate><input id="needq" maxlength="120" autocomplete="off" placeholder="Ví dụ: đối chiếu công nợ cuối tháng, soạn giáo án lớp 4, trả lời khách trên Shopee…" aria-label="Việc bạn muốn AI làm giúp"><button class="btn">Gửi</button></form><p class="needok" id="needok" hidden></p></div>';
+    ft.parentNode.insertBefore(sec, ft);
+    sec.querySelector('#needf').addEventListener('submit', function (ev) {
+      ev.preventDefault(); var i = sec.querySelector('#needq'), v = i.value.trim().replace(/\s+/g, ' ').slice(0, 120), ok = sec.querySelector('#needok');
+      if (v.length < 4) { i.focus(); return; }
+      if (/@|\d{8,}/.test(v)) { ok.hidden = false; ok.textContent = 'Vui lòng chỉ mô tả công việc, không ghi email hay số điện thoại ở đây.'; return; }
+      try { window.laiHit && window.laiHit('need', { p: '/can/' + v }); } catch (e) {}
+      i.value = ''; ok.hidden = false;
+      ok.innerHTML = 'Đã ghi nhận, cảm ơn bạn. <button type="button" class="lk" id="needn">Báo tôi khi có bộ tài liệu cho việc này</button>';
+      sec.querySelector('#needn').addEventListener('click', function () { notify('', v); });
+    });
+  })();
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeAll(); });
   save();
 })();

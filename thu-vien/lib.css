@@ -139,3 +139,14 @@ pre.md{max-height:420px;overflow:auto;font-size:13.5px}
 .cm pre{background:#fff!important;font-size:13.5px!important;margin:0!important}.cn{font-size:13.5px;margin:8px 0 0;color:#4b4565}
 @media(max-width:860px){.flg{grid-template-columns:1fr}.cmp{grid-template-columns:1fr}.fli{aspect-ratio:16/8}}
 .cm pre{font-family:inherit!important;white-space:pre-wrap}
+
+.need{background:#f5f3ff;border-top:1px solid #e9e3ff;padding:44px 0;margin-top:0}
+.need .wrap{max-width:1120px;margin:auto;padding:0 22px}
+.need h2{font-size:24px;margin:0 0 6px;color:#1f1a3a}
+.need p{margin:0;color:#5b557a}
+.need form{display:flex;gap:8px;margin-top:16px;max-width:760px}
+.need input{flex:1;min-width:0;font:inherit;font-size:16px;padding:13px 14px;border:2px solid #c4b5fd;border-radius:12px;background:#fff;color:#1f1a3a;outline:0}
+.need input:focus{border-color:#7c3aed}
+.need .needok{margin-top:12px;color:#1f1a3a;font-weight:600}
+.need .lk{font:inherit;font-weight:700;color:#6d28d9;background:none;border:0;padding:0;margin-left:6px;cursor:pointer;text-decoration:underline}
+@media(max-width:640px){.need form{flex-direction:column}.need h2{font-size:21px}}
