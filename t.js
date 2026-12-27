@@ -27,5 +27,6 @@
   function leave() { if (done) return; done = 1; send('leave', { t: Math.round((Date.now() - t0) / 1000), sc: Math.min(100, mx) }); }
   addEventListener('pagehide', leave);
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') leave(); });
+  window.laiHit = send;
   send('view');
 } catch (e) {} })();

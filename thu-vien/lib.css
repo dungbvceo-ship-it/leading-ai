@@ -127,3 +127,15 @@ pre.md{max-height:420px;overflow:auto;font-size:13.5px}
 @media(max-width:640px){.tabs{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}.tier>h2 span{display:block;margin:4px 0 0}body{padding-bottom:64px}}
 .hero.home>*{min-width:0}.search{max-width:100%}.search input{min-width:0}
 .gal .main.ph{display:flex;justify-content:center;gap:10px}
+.flag{margin:0 0 26px}.flag>h2{font-size:24px;margin:0 0 4px}.flag>p{margin:0 0 16px}.flg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.fl{background:#fff;border:1px solid #ece6fa;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 28px rgba(76,29,149,.09)}.fl:hover{box-shadow:0 16px 40px rgba(76,29,149,.17)}
+.fli{display:block;aspect-ratio:16/10;background:#f3edff}.fli img{width:100%;height:100%;object-fit:cover;display:block}.flb{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.flk{align-self:flex-start;font-size:12px;font-weight:700;background:#ccfbf1;color:#0f766e;border-radius:999px;padding:4px 10px}.fl h3{font-size:17.5px;line-height:1.35;margin:10px 0 6px}.fl h3 a{color:inherit;text-decoration:none}.fl h3 a:hover{color:#6d28d9}
+.fl p{font-size:14.5px;color:#4b4565;margin:0 0 10px}.fl ul{list-style:none;padding:0;margin:0 0 14px;flex:1}.fl li{font-size:14px;padding:4px 0 4px 22px;position:relative}.fl li:before{content:"✓";position:absolute;left:0;color:#0d9488;font-weight:800}
+.flp{margin:0 0 12px}.flp b{font-size:24px;display:block}.flp span{font-size:12.5px;color:#6b6585}.fl .acts .btn{flex:1;padding:11px 10px;font-size:14.5px}
+.allh{font-size:22px;margin:34px 0 10px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0 8px}.cm{border-radius:16px;padding:16px;border:1px solid #e6e0f5}.cm.bad{background:#fbfafc}.cm.good{background:#f0fdfa;border-color:#99f6e4}
+.cml{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;background:#f1f0f5;color:#6b6585}.cm.good .cml{background:#0d9488;color:#fff}.cq{font-weight:600;font-size:14.5px;margin:10px 0 8px}
+.cm pre{background:#fff!important;font-size:13.5px!important;margin:0!important}.cn{font-size:13.5px;margin:8px 0 0;color:#4b4565}
+@media(max-width:860px){.flg{grid-template-columns:1fr}.cmp{grid-template-columns:1fr}.fli{aspect-ratio:16/8}}
+.cm pre{font-family:inherit!important;white-space:pre-wrap}

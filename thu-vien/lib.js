@@ -17,7 +17,7 @@
   var cart = []; try { cart = JSON.parse(localStorage.getItem('tv_cart') || '[]').filter(function (c) { return byCode[c] && byCode[c].st === 'paid'; }); } catch (e) {}
   function save() { try { localStorage.setItem('tv_cart', JSON.stringify(cart)); } catch (e) {} var n = $('#cartn'); if (n) { n.textContent = cart.length; n.parentNode.classList.toggle('has', cart.length > 0); } if (typeof bar === 'function' && typeof cbar !== 'undefined' && cbar) bar(); }
   function total() { if (cart.indexOf('LA-ALL') >= 0) return BUNDLE.p; return cart.reduce(function (s, c) { return s + byCode[c].p; }, 0); }
-  function add(code) { if (!byCode[code] || byCode[code].st !== 'paid') return; if (cart.indexOf(code) < 0) cart.push(code); save(); openCart(); }
+  function add(code) { if (!byCode[code] || byCode[code].st !== 'paid') return; if (cart.indexOf(code) < 0) { cart.push(code); try { window.laiHit && window.laiHit('cart', { p: '/gio/' + code }); } catch (e) {} } save(); openCart(); }
   function remove(code) { cart = cart.filter(function (c) { return c !== code; }); save(); openCart(); }
 
   function openCart() {
@@ -47,7 +47,7 @@
     modal('<h2>Thông tin nhận tài liệu</h2><p class="muted">' + esc(names) + ' · <b>' + money(total()) + '</b></p>' +
       '<form id="of" novalidate><label>Họ tên<input name="name" autocomplete="name" required></label><label>Email nhận file<input name="email" type="email" autocomplete="email" required></label>' +
       '<label>Số điện thoại<input name="phone" inputmode="tel" autocomplete="tel" required></label>' +
-      '<label class="ck"><input type="checkbox" name="ok"><span>Tôi đồng ý với <a href="/dieu-khoan.html" target="_blank">điều khoản</a>: tài liệu số, không hoàn tiền sau khi đã nhận file.</span></label>' +
+      '<label class="ck"><input type="checkbox" name="ok"><span>Tôi đồng ý với <a href="/dieu-khoan.html" target="_blank">điều khoản</a>: tài liệu số, hoàn tiền trong 7 ngày nếu không dùng được.</span></label>' +
       '<p class="err" id="oerr"></p><button class="btn wide" id="ogo">Tạo mã QR thanh toán</button></form>');
     $('#of').addEventListener('submit', function (ev) {
       ev.preventDefault(); var f = ev.target, err = $('#oerr'), go = $('#ogo'); err.textContent = '';
@@ -57,7 +57,7 @@
       if (!/^0\d{9}$/.test(d.phone.replace(/\D/g, ''))) { err.textContent = 'Số điện thoại gồm 10 số, bắt đầu bằng 0.'; return; }
       if (!f.ok.checked) { err.textContent = 'Vui lòng đánh dấu đồng ý điều khoản.'; return; }
       go.disabled = true; go.textContent = 'Đang tạo đơn…';
-      call('tvOrder', d).then(function (o) { showPay(o, d.email); }).catch(function (e2) { err.textContent = e2.message || 'Mất kết nối, vui lòng thử lại.'; go.disabled = false; go.textContent = 'Tạo mã QR thanh toán'; });
+      try { window.laiHit && window.laiHit('order', { p: '/dat/' + (d.items || []).join('+') }); } catch (e) {} call('tvOrder', d).then(function (o) { showPay(o, d.email); }).catch(function (e2) { err.textContent = e2.message || 'Mất kết nối, vui lòng thử lại.'; go.disabled = false; go.textContent = 'Tạo mã QR thanh toán'; });
     });
   }
   function showPay(o, email) {
