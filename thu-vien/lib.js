@@ -196,6 +196,10 @@
       sec.querySelector('#needn').addEventListener('click', function () { notify('', v); });
     });
   })();
+  /* thanh mua dính đáy: trên điện thoại chỉ hiện sau khi khách đã kéo qua nút mua đầu tiên */
+  (function () { var by = document.querySelector('.buy'), a = document.querySelector('.info .acts'); if (!by || !a) return;
+    function f() { var on = a.getBoundingClientRect().bottom < 0; if (on !== by.classList.contains('on')) by.classList.toggle('on', on); }
+    addEventListener('scroll', f, { passive: true }); f(); })();
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeAll(); });
   save();
 })();

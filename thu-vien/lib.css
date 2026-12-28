@@ -152,3 +152,18 @@ pre.md{max-height:420px;overflow:auto;font-size:13.5px}
 @media(max-width:640px){.need form{flex-direction:column}.need h2{font-size:21px}}
 
 .by{margin:6px 0 0;font-size:14px;color:#6b6585;font-weight:600}
+
+.try2{display:block;text-align:center;font-weight:700;font-size:15.5px;text-decoration:none;color:#5b21b6;background:#f5f1ff;border:2px solid #c4b5fd;border-radius:14px;padding:12px 14px;margin:12px 0 14px}
+.try2:hover{background:#ede9fe}
+.cta2{display:flex;gap:16px;align-items:center;justify-content:space-between;background:#f5f1ff;border:2px solid #c4b5fd;border-radius:18px;padding:18px 20px;margin:22px 0 30px}
+.cta2 b{display:block;font-size:19px;color:#1f1a3a}.cta2 span{display:block;font-size:14.5px;color:#4b4565;margin-top:4px}
+.cta2 .btn{flex:none}
+@media(max-width:860px){
+.listing{display:flex;flex-direction:column;gap:18px}
+.listing .info{order:1}.listing .gal{order:2}
+.info h1{margin-top:10px}
+.buy{display:none}
+.buy.on{display:flex;flex-direction:row;align-items:center;bottom:8px;padding:10px 14px;gap:10px}
+.buy.on h2{font-size:19px}.buy.on p{display:none}.buy.on .btn{padding:10px 16px}
+.cta2{flex-direction:column;align-items:stretch}.cta2 .btn{width:100%}
+}
