@@ -29,7 +29,8 @@
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') leave(); });
   /* lượt có tương tác thật: lần đầu khách kéo trang hoặc chạm, bấm, gõ (máy quét link không làm việc này) */
   var act = 0; function hum() { if (act) return; act = 1; send('act', { p: '/tt' + location.pathname }); }
-  addEventListener('scroll', function () { if (scrollY > 150) hum(); }, { passive: true });
+  var y0 = -1; addEventListener('scroll', function () { if (y0 < 0) { y0 = scrollY; return; } if (Math.abs(scrollY - y0) > 150) hum(); }, { passive: true });
+  ['wheel', 'touchmove'].forEach(function (e) { addEventListener(e, hum, { passive: true, once: true }); });
   ['pointerdown', 'touchstart', 'keydown'].forEach(function (e) { addEventListener(e, hum, { passive: true, once: true }); });
   window.laiHit = send;
   send('view');
